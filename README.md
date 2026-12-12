@@ -2,14 +2,17 @@
 
 A fast, dependency-free personal portfolio for a full-stack .NET developer. Built with semantic HTML, modern CSS, and vanilla JavaScript ES modules — no build step, no framework.
 
+**Live site:** <https://yossef-reda.github.io/Portfolio/>
+
 ## Features
 
 - Dark/light theme with system preference detection and persistence
 - Responsive navigation with scroll-spy and reading-progress bar
-- Animated hero, scroll reveals, and skill bars (respects `prefers-reduced-motion`)
+- Animated hero and scroll reveals (respects `prefers-reduced-motion`)
 - Project cards with custom cover artwork and repository links
-- CV opens from a real PDF asset (no base64 payload in the bundle)
-- Client-side contact form validation
+- CV downloads from a plain link to the PDF (works without JavaScript)
+- Contact form validates input, then opens the visitor's email app with the message pre-filled
+- Open Graph tags so shared links show a preview image
 - Accessible markup: skip link, focus states, ARIA labels, semantic landmarks
 
 ## Project structure
@@ -21,15 +24,13 @@ portfolio/
 │   └── styles.css              # Tokens, layout, components, utilities
 ├── js/
 │   ├── main.js                 # Application entry point
-│   ├── config.js               # Links, CV path, hero phrases
+│   ├── config.js               # Contact email, hero phrases
 │   ├── theme.js                # Light/dark theme
 │   ├── navigation.js           # Mobile menu, scroll-spy, progress bar
-│   ├── animations.js           # Reveal, skill bars, counters
+│   ├── animations.js           # Photo and scroll reveals
 │   ├── typewriter.js           # Hero role rotation
 │   ├── effects.js              # Cursor-follow glow
-│   ├── links.js                # Hydrates [data-link] anchors
-│   ├── cv.js                   # CV download/open
-│   ├── contact.js              # Contact form validation
+│   ├── contact.js              # Contact form validation and mailto
 │   └── utils.js                # Shared helpers
 ├── assets/
 │   ├── cv/
@@ -70,7 +71,8 @@ Then open <http://localhost:8080>.
 | What | Where |
 | --- | --- |
 | Text, sections, projects | `index.html` |
-| Social/contact URLs, hero roles | `js/config.js` |
+| Social/contact URLs | `index.html` (contact section and footer) |
+| Contact form email, hero roles | `js/config.js` |
 | Colors, spacing, typography | `:root` tokens at the top of `css/styles.css` |
 | CV file | `assets/cv/Youssef-Reda-CV.pdf` |
 | Project covers | `assets/images/` |

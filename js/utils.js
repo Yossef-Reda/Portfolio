@@ -40,11 +40,6 @@ export function selectAll(selector, scope = document) {
   return /** @type {T[]} */ (Array.from(scope.querySelectorAll(selector)));
 }
 
-/** Clamp a number between a minimum and a maximum. */
-export function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
 /** Safely read a value from localStorage. */
 export function readStorage(key) {
   try {

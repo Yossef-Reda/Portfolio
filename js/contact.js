@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "./config.js";
 import { select } from "./utils.js";
 
 const FIELDS = ["name", "email", "subject", "message"];
@@ -10,11 +11,14 @@ const MESSAGES = {
   subject: "Please enter a subject.",
   message: "Please enter a message.",
   invalid: "Please fix the highlighted fields and try again.",
-  demo:
-    "This is a demo form — no email service is connected yet, so your message was not actually sent. Please use WhatsApp or LinkedIn to reach out directly.",
+  sent:
+    "Your email app should now open with the message ready — just press Send. If nothing opened, email me directly or use WhatsApp.",
 };
 
-/** Client-side validation for the demo contact form. */
+/**
+ * Validate the contact form, then open the visitor's email app with the
+ * message pre-filled (no backend or third-party service needed).
+ */
 export function initContactForm() {
   const form = select("#contact-form");
   const status = select("#form-status");
@@ -89,7 +93,12 @@ export function initContactForm() {
       return;
     }
 
-    setStatus(MESSAGES.demo, "success");
-    form.reset();
+    const body = `${values.message}\n\n— ${values.name} (${values.email})`;
+    window.location.href =
+      `mailto:${CONTACT_EMAIL}` +
+      `?subject=${encodeURIComponent(values.subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    setStatus(MESSAGES.sent, "success");
   });
 }
