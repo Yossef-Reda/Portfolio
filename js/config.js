@@ -3,7 +3,7 @@
  * so they work without JavaScript.
  */
 
-export const CONTACT_EMAIL = "yr609927@gmail.com";
+export const CONTACT_EMAIL = "yossefredahegazy@gmail.com";
 
 export const HERO_ROLES = [
   "Full-Stack .NET Developer",
