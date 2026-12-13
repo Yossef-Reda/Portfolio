@@ -303,6 +303,7 @@
   .btn-block { width: 100%; }
   .btn-icon { padding-left: 14px; padding-right: 14px; }
   .cv-actions { display: inline-flex; gap: 8px; }
+  .section-head .demo-note { margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); opacity: 0.85; }
 
   /* ---------- Hero ---------- */
   .hero {
