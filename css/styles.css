@@ -684,7 +684,7 @@
   }
   .project-thumb {
     position: relative;
-    aspect-ratio: 5 / 2;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     display: flex; align-items: center; justify-content: center;
     background: var(--surface-2);
@@ -696,7 +696,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: top center;
     transition: transform var(--dur-slow) var(--ease);
   }
   .project-card:hover .project-thumb img { transform: scale(1.04); }

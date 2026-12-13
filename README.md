@@ -37,8 +37,9 @@ portfolio/
 │   │   └── Youssef-Reda-CV.pdf
 │   ├── images/
 │   │   ├── profile.jpg
-│   │   ├── project-student-platform.svg
-│   │   └── project-inventory.svg
+│   │   ├── screenshot-student-platform.webp
+│   │   ├── screenshot-inventory.webp
+│   │   └── screenshot-medicare.webp
 │   └── favicon.svg
 ├── .gitattributes
 ├── .gitignore
